@@ -1,0 +1,14 @@
+Cele projektu : 
+1 - Zasymulować ręcznie (bez gotowej biblioteki) i zwizualizować przepływ cieczy dookoła walca
+2 - Skorzystać z autoenkodera, by zamknąć całe gigantyczne wejście w 2-3 elementowym wektorze
+3 - Być może wyprowadzić całe PDE
+Oraz oczywiście zrozumieć co najmniej intuicyjnie fizykę i matmę w projekcie
+
+
+
+
+
+
+Przydatne linki : 
+https://www.youtube.com/playlist?list=PLkZjai-2Jcxk4qNx393VcKfCCwe7YTaWn - opis całej matmy : 12 różnych filmików, zdaje się że bardzo solidna sprawa
+https://www.youtube.com/watch?v=JFWqCQHg-Hs - filmik 30 minut o tworzeniu symulacji CFD przy użyciu Lattice - Boltzmann Simulator
