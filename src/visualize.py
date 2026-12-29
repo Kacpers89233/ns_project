@@ -22,10 +22,8 @@ def vorticity(u):
 
     return duy_dx - dux_dy
 
-def main():
-    u = load_frames()
-
-    v_matrix = vorticity(u) # frames dim0 dim1
+def animate_vorticity(v_matrix, filename):
+    #Arg v_matrix [frames, dim0, dim1], filename of the gif saved in results/
 
     #Hiding the cylinder (masked cells are drawn white)
 
@@ -52,21 +50,13 @@ def main():
     anim = FuncAnimation(fig, update, frames=len(v_matrix), interval=40)
 
     RESULTS_DIR.mkdir(exist_ok=True)
-    anim.save(RESULTS_DIR / "vorticity.gif", writer="pillow", fps=25)
+    anim.save(RESULTS_DIR / filename, writer="pillow", fps=25)
 
     plt.show()
 
-    # i, j = np.indices((100, 400))
-    # x, y = j, -i
-    # grid = np.stack((-y, x), axis=2)
-    # v_matrix = vorticity(grid)
-    #
-    # print(v_matrix)
-
-
-
-
-
+def main():
+    u = load_frames()
+    animate_vorticity(vorticity(u), "vorticity.gif")
 
 if __name__ == "__main__":
     main()

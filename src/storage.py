@@ -19,7 +19,7 @@ def save_frames(u_frames, filename="frames.npz"):
     return path
 
 
-def load_frames(filename="frames.npz"):
+def load_frames(filename = "frames.npz"):
     """Load velocity frames saved by save_frames from data/<filename>.
 
     Returns a float32 array of shape (frames, dim0, dim1, 2),

@@ -12,11 +12,11 @@ def calculate_fieq(c,p,u,weights):
     return fieq
 
 def cylinder_mask():
-    #True inside the cylinder, shape dim0 dim1 (shared with visualize.py)
+    #True inside the cylinder, shape dim0 dim1
     Y, X = np.indices((P.dims[0], P.dims[1])) #dim0 dim1
     return (X - P.cylinder_loc[1])**2 + (Y - P.cylinder_loc[0]-5)**2 <= P.D**2 /4
 
-def main():
+def run_simulation():
 
     c = np.array([
         [0, 1, 1, 0, -1, -1, -1, 0, 1],  # składowa x
@@ -88,11 +88,12 @@ def main():
 
         sim_matrix[:, -1, :] = sim_matrix[:, -2, :]
 
+    return u_frames
+
+def main():
+
+    u_frames = run_simulation()
     save_frames(u_frames)
-
-
-
-
 
 if __name__ == "__main__":
     main()
