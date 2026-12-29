@@ -1,14 +1,22 @@
-Cele projektu : 
-1 - Zasymulować ręcznie (bez gotowej biblioteki) i zwizualizować przepływ cieczy dookoła walca
-2 - Skorzystać z autoenkodera, by zamknąć całe gigantyczne wejście w 2-3 elementowym wektorze
-3 - Być może wyprowadzić całe PDE
-Oraz oczywiście zrozumieć co najmniej intuicyjnie fizykę i matmę w projekcie
+Projekt NS_simluation
 
+Przeprowadziłem symulację opływu cieczy wokół walca metodą LBM
+Korzystałem z następujących parametrów : 
 
+Re = 100 #Reynold number
+U = 0.1 #The speed with which the whole fluid is going
+u_init = [U,0]
+D = 20 #The diameter of the cylinder
+dims = [5 * D,20 * D] #Dimensions of our simulation
+cylinder_loc = [2.5 * D, 5.5 * D] #Location of our cylinder
+tau = 3 * (U * D)/Re + 0.5
 
+#Saving simulation results
 
+steps = 50 #How often should the simulation data be saved
+save_begin = 15000 #From which iteration start saving
+end = 30000 #At which iteration stop saving
 
+Result of the simulation was 300 by 100 by 400 by 2 matrix, which took 96 MB of my memory.
+With the use of POD I managed to save 99.2 of energy Fluctuation (5 modów POD zachowuje 99,2% energii fluktuacji pola prędkości, mierzonej kwadratem normy Frobeniusa.,błąd względny mierzony normą L2 wynosi 9%), but with 1.9 MB of memory which gives us saving 50 Times on memory. Why 1.9MB - 5 * 80000 U matrix + 5 S vector + 5 * 300 V matrix + mean_flow matrix . Adding meanflow mattrix allows us to reconstruct the whole fluid flow.
 
-Przydatne linki : 
-https://www.youtube.com/playlist?list=PLkZjai-2Jcxk4qNx393VcKfCCwe7YTaWn - opis całej matmy : 12 różnych filmików, zdaje się że bardzo solidna sprawa
-https://www.youtube.com/watch?v=JFWqCQHg-Hs - filmik 30 minut o tworzeniu symulacji CFD przy użyciu Lattice - Boltzmann Simulator
